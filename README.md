@@ -21,7 +21,7 @@ Dieses GIS- und räumliche Datenanalyse-Projekt untersucht den amtlichen **ALKIS
 * **ATKIS Basis-DLM INSPIRE (`tn-ra:RailwayLink`):** Topologisch bereinigte unterirdische Tunnelachsen (unter Ausschluss oberirdischer DB-Fernbahngleise und Brückenrampen).
 * **Kalibrierte KVB-Haltestellen:** 7 unterirdische Stationen (*Breslauer Platz / Hbf, Dom / Hbf, Appellhofplatz, Neumarkt, Rudolfplatz, Friesenplatz, Chlodwigplatz*), mittels `ST_ClosestPoint` exakt auf die Tunnelachse gesnappt.
 
-### 3. Ergebnisse der PostGIS-Risikomodellierung (`sql/01_stadt_koeln_georisiko_modell.sql`)
+### 3. Ergebnisse der PostGIS-Risikomodellierung (`sql/01_stadt_koeln_georisiko_model.sql`)
 
 | Geotechnische Einflusszone (DIN 4123) | Abstand zur Tunnelachse | Anzahl ALKIS-Gebäude | Sensible Objekte (`Faktor 1,50`) | Handlungsempfehlung |
 | :--- | :---: | :---: | :---: | :--- |
@@ -54,7 +54,7 @@ Dieses GIS- und räumliche Datenanalyse-Projekt untersucht den amtlichen **ALKIS
 This spatial SQL and engineering geology portfolio project evaluates **518 official ALKIS buildings** within a `0–50 m` geotechnical settlement influence corridor along Cologne's underground Stadtbahn tunnels (`EPSG:25832`). Built strictly on open government datasets (**Geobasis NRW**, *Datenlizenz Deutschland – Zero – Version 2.0*) with zero personal or ownership data (**GDPR / DSGVO compliant**), the **PostgreSQL 16 / PostGIS 3.5** model (`ST_Buffer`, `ST_Difference`, `ST_Distance`, `ST_DWithin`, `ST_ClosestPoint`) classifies structures into three **DIN 4123** zones (**Zone I:** 78 buildings, **Zone II:** 179 buildings, **Zone III:** 261 buildings) weighted by structural sensitivity (`1.50x` multiplier).
 
 * **Interactive Web-GIS:** [Live Map (EPSG:25832 & WGS84)](https://halilsertkaya.github.io/koeln-stadtbahn-georisiko-alkis/)
-* **PostGIS Script:** [`sql/01_stadt_koeln_georisiko_modell.sql`](sql/01_stadt_koeln_georisiko_modell.sql)
+* **PostGIS Script:** [`sql/01_stadt_koeln_georisiko_model.sql`](sql/01_stadt_koeln_georisiko_model.sql)
 
 ---
 
