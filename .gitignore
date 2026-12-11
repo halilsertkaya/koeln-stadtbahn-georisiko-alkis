@@ -1,0 +1,15 @@
+# Ham GeoPackage verileri ve SQLite WAL/SHM gecici dosyalari
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+
+# QGIS yedek ve gecici proje dosyalari
+*.qgz~
+*.qgs~
+*.qlr~
+
+# Isletim sistemi ve editor artıkları
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
