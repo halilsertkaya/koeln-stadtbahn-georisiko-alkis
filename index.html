@@ -77,6 +77,11 @@
       background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 6px 12px;
       border-radius: 4px; font-family: monospace; font-size: 0.77rem;
     }
+    .planvermerk-badge {
+      position: absolute; top: 12px; left: 54px; z-index: 998; pointer-events: none;
+      background: rgba(255, 255, 255, 0.91); border: 1px solid #94a3b8; border-left: 4px solid #0b3c5d;
+      color: #0f172a; padding: 4px 10px; border-radius: 4px; font-size: 0.69rem; line-height: 1.28;
+    }
     .legend-dot { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
     @media (max-width: 860px) {
       .main-container { flex-direction: column; }
@@ -159,6 +164,10 @@
     </aside>
 
     <div id="map">
+      <div class="planvermerk-badge">
+        <strong style="color:#0b3c5d;">PLANVERMERK · UNABHÄNGIGE GIS-PORTFOLIOSTUDIE</strong><br/>
+        Kein amtlicher Plan der Stadt Köln · Kein Baugrundgutachten
+      </div>
       <div class="coord-bar" id="coordBar">EPSG:25832 | E: 355850 m · N: 5644425 m</div>
     </div>
   </div>
