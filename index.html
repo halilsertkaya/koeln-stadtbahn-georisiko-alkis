@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stadt Köln · Geotechnische &amp; Räumliche Risikoanalyse Stadtbahntunnel (DIN 4123)</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/proj4/proj4.js"></script>
   <style>
     :root {
       --primary: #0b3c5d;
@@ -152,9 +152,9 @@
       </div>
 
       <div class="card" style="font-size:0.75rem; color:#475569; line-height:1.45;">
-        <strong>Datenlizenz:</strong> Geobasis NRW (ALKIS Vereinfacht &amp; ATKIS Basis-DLM INSPIRE) · Datenlizenz Deutschland – Zero – Version 2.0<br/>
+        <strong>Datenlizenz:</strong> Geobasis NRW (ALKIS Vereinfacht &amp; ATKIS Basis-DLM INSPIRE, <em>dl-de/zero-2-0</em>) · Basiskarten: © BKG (<em>TopPlusOpen, dl-de/by-2-0</em>) &amp; © OpenStreetMap-Mitwirkende (<em>ODbL</em>)<br/>
         <strong>Bearbeitung:</strong> Ibrahim Halil Sertkaya · B.Sc. Geological Engineering (ZAB-Zeugnisbewertung) | GIS &amp; PostGIS<br/>
-        <strong>Datenschutz (DSGVO):</strong> Statische Client-Side-Karte ohne Cookies, Tracking oder externe Analyse-Skripte.
+        <strong>Datenschutz (DSGVO):</strong> Alle JS/CSS-Bibliotheken werden lokal ausgeliefert (keine externen CDNs, keine Cookies, kein Tracking). Beim Abruf von Kartenkacheln werden technisch bedingt IP-Anfragen an BKG bzw. OpenStreetMap übermittelt.
       </div>
     </aside>
 
@@ -173,15 +173,15 @@
 
     const map = L.map("map").setView(toWgs84(355850, 5644425), 14);
 
-    // API-Key-freie Basemaps (OpenStreetMap & Esri Light Gray)
+    // Amtliche / offene Basemaps (OpenStreetMap & BKG TopPlusOpen Grau – ohne US-kommerzielle Tile-Server)
     const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap-Mitwirkende | Geobasis NRW (dl-de/zero-2-0)",
+      attribution: "&copy; OpenStreetMap-Mitwirkende (ODbL) | Geobasis NRW (dl-de/zero-2-0)",
       maxZoom: 19
     }).addTo(map);
 
-    const esriGray = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-      attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ | Geobasis NRW",
-      maxZoom: 16
+    const bkgGray = L.tileLayer("https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/default/WEBMERCATOR/{z}/{y}/{x}.png", {
+      attribution: "&copy; Bundesamt für Kartographie und Geodäsie (BKG) – TopPlusOpen (dl-de/by-2-0) | Geobasis NRW",
+      maxZoom: 18
     });
 
     const stations = [
@@ -257,7 +257,7 @@
     });
 
     L.control.layers(
-      { "OpenStreetMap (Standard)": osm, "Esri Light Gray (Technisch)": esriGray },
+      { "OpenStreetMap (Standard)": osm, "BKG TopPlusOpen Grau (Amtlich)": bkgGray },
       { "Stadtbahn-Tunnel & DIN 4123 Zonen": tunnelLayer, "Unterirdische Haltestellen (7)": stationLayer }
     ).addTo(map);
 

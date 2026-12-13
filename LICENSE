@@ -21,7 +21,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-Third-Party Geodata Notice:
-Underlying official geodata (ALKIS Vereinfacht & ATKIS Basis-DLM INSPIRE) are
-provided by Geobasis NRW (Bezirksregierung Köln) under the "Datenlizenz
-Deutschland – Zero – Version 2.0" (dl-de/zero-2-0).
+Hinweis zu Geodaten & Kartendiensten Dritter (Third-Party Geodata Notice):
+Die MIT-Lizenz gilt ausschließlich für den Quellcode und die SQL-Modelle dieses
+Repositories. Amtliche Geobasisdaten (ALKIS Vereinfacht & ATKIS Basis-DLM
+INSPIRE) stammen von Geobasis NRW (Bezirksregierung Köln) unter der
+„Datenlizenz Deutschland – Zero – Version 2.0“ (dl-de/zero-2-0).
+Hintergrundkarten von OpenStreetMap unterliegen der Open Database License
+(© OpenStreetMap-Mitwirkende, ODbL 1.0).
