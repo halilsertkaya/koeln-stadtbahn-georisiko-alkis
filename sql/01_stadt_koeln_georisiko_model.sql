@@ -1,8 +1,8 @@
 /* ============================================================================
    PROJEKT: Ingenieurgeologische & Räumliche Risikoanalyse von Gebäudebeständen
             im Einflussbereich unterirdischer Stadtbahntrassen (Stadt Köln)
-   DATEI:   01_stadt_koeln_georisiko_modell.sql
-   AUTOR:   İbrahim Halil Sertkaya (B.Sc. Ingenieurgeologie – ZAB anerkannt | GIS & PostGIS)
+   DATEI:   01_stadt_koeln_georisiko_model.sql
+   AUTOR:   Ibrahim Halil Sertkaya (B.Sc. Geological Engineering – ZAB-Zeugnisbewertung | GIS & PostGIS)
    CRS:     EPSG:25832 (ETRS89 / UTM Zone 32N)
    DATEN:   Geobasis NRW (ALKIS Vereinfacht & ATKIS Basis-DLM INSPIRE)
    NORMEN:  DIN 4123 (Ausschachtungen, Gründungen und Unterfangungen im Bereich
